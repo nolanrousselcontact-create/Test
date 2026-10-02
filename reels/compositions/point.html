@@ -1,0 +1,19 @@
+<template id="point-template">
+  <div data-hf-id="hf-i0fn" data-composition-id="point" data-width="1080" data-height="1920" data-duration="4">
+    <div data-hf-id="hf-wua0" class="scene">
+      <div data-hf-id="hf-zxg4" class="kicker">Le point clé</div>
+      <p data-hf-id="hf-9w9v" class="body">Une idée par Reel. Phrase courte, gros texte, lisible sans le son.</p>
+    </div>
+
+    <script>
+      (function () {
+        const S = '[data-composition-id="point"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.from(S + " .kicker", { opacity: 0, x: -40, duration: 0.4, ease: "power3.out" }, 0.1);
+        tl.from(S + " .body", { opacity: 0, y: 60, duration: 0.6, ease: "power3.out" }, 0.25);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["point"] = tl;
+      })();
+    </script>
+  </div>
+</template>

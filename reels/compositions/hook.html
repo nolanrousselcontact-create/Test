@@ -1,0 +1,19 @@
+<template id="hook-template">
+  <div data-hf-id="hf-6g3x" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="3">
+    <div data-hf-id="hf-wua0" class="scene">
+      <div data-hf-id="hf-ij2c" class="kicker">Ton accroche</div>
+      <h1 data-hf-id="hf-hoyq" class="big">Le hook qui stoppe le scroll</h1>
+    </div>
+
+    <script>
+      (function () {
+        const S = '[data-composition-id="hook"]';
+        const tl = gsap.timeline({ paused: true });
+        tl.from(S + " .kicker", { opacity: 0, y: 30, duration: 0.4, ease: "power3.out" }, 0.1);
+        tl.from(S + " .big", { opacity: 0, y: 80, duration: 0.6, ease: "power3.out" }, 0.25);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hook"] = tl;
+      })();
+    </script>
+  </div>
+</template>
