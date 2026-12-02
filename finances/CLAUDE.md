@@ -9,16 +9,10 @@
 - **Je débute en code.** Explique chaque étape simplement. Si je dois installer ou lancer quelque chose, donne-moi les commandes exactes et dis-moi comment vérifier que ça marche.
 
 ## Stack imposée (budget 0 €)
-- **React Native + Expo**.
+- **React Native + Expo**, test sur mon téléphone via **Expo Go**.
 - **API Gemini** (offre gratuite) pour lire les tickets et faire les analyses.
 - Données et photos stockées **localement sur le téléphone** (SQLite). Pas de compte, pas de serveur.
 - Clés API dans un fichier `.env`, jamais écrites en dur dans le code.
-
-## Environnement de test
-- Mon PC et mon téléphone **ne sont pas sur le même Wi-Fi**.
-- **Au quotidien** : je développe et je teste sur un **émulateur Android** (Android Studio) avec Expo Go. Guide-moi pour l'installer la première fois. Pour le scan de ticket, prévois la sélection d'une photo depuis la galerie, la caméra de l'émulateur étant simulée.
-- **Régulièrement** (au moins à chaque fonctionnalité liée à la caméra ou aux notifications) : test sur mon vrai téléphone via `npx expo start --tunnel`.
-- **À la fin** : génère un **APK installable** avec EAS Build (offre gratuite), pour que l'appli tourne seule sur mon téléphone, sans Expo Go ni PC.
 
 ## Les 3 budgets (catégories et montants modifiables dans l'appli)
 1. **Épargne** : montant **réservé dès le 20**, comme une charge fixe. Il passe en premier et n'est jamais compté dans ce que je peux dépenser.
@@ -34,7 +28,7 @@
 
 ## V1 — à livrer en premier
 1. **Saisie rapide** : ajout manuel (montant, date, libellé, sous-catégorie) en moins de 10 secondes.
-2. **Scan de ticket** : photo ou galerie → Gemini extrait le commerçant, la date, l'heure, le montant, et propose une sous-catégorie. Je valide ou corrige en 1 tap.
+2. **Scan de ticket** : photo → Gemini extrait le commerçant, la date, l'heure, le montant, et propose une sous-catégorie. Je valide ou corrige en 1 tap.
 3. **Budgets et charges fixes** : budget par sous-catégorie, charges fixes datées (loyer, formation, abonnements) qui se répètent à chaque cycle.
 4. **Écran d'accueil**, avec 3 indicateurs en grand :
    - **Épargne du cycle** : montant réservé, et si je suis en train de mordre dessus (dépenses qui dépassent Obligatoire + Plaisir) ;
@@ -66,7 +60,7 @@
 
 ## Façon de travailler
 - Avance par **petites étapes testables**.
-- À la fin de chaque étape, dis-moi quoi tester (sur l'émulateur ou sur mon téléphone), puis **attends ma validation** avant de passer à la suivante.
+- À la fin de chaque étape, dis-moi quoi tester sur mon téléphone, puis **attends ma validation** avant de passer à la suivante.
 - Tiens à jour une section « Avancement » à la fin de ce fichier : étapes faites, étape en cours.
 
 ## Avancement
@@ -75,11 +69,10 @@
 - [ ] Étape 1 — Base SQLite + catégories par défaut + saisie rapide + liste des dépenses (hors ligne).
 - [ ] Étape 2 — Réglages : revenu, aides (active / pas encore, APL déduite du loyer), budgets par sous-catégorie, charges fixes datées, contrôle revenus − budgets ≥ 0.
 - [ ] Étape 3 — Écran d'accueil : Épargne, Reste à vivre (+ par jour), jauge Plaisir, jours restants, prochaines charges, dernières dépenses.
-- [ ] Étape 4 — Scan de ticket (galerie / photo → Gemini → validation en 1 tap) + gestion des erreurs.
-- [ ] Étape 5 — Alertes (notifications locales). Test sur le vrai téléphone.
+- [ ] Étape 4 — Scan de ticket (photo → Gemini → validation en 1 tap) + gestion des erreurs.
+- [ ] Étape 5 — Alertes (notifications locales).
 - [ ] Étape 6 — Bilan IA de fin de cycle + propositions acceptées / refusées en 1 tap.
 - [ ] Étape 7 — Export CSV + mode démo.
-- [ ] Étape 8 — APK avec EAS Build.
 
 ### En cours
-- Étape 0 livrée, **en attente de validation** (l'appli s'ouvre sur l'émulateur).
+- Étape 0 livrée, **en attente de validation** (l'appli s'ouvre sur le téléphone via Expo Go).

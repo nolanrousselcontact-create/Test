@@ -36,32 +36,21 @@ npm install
 ```
 `npm install` télécharge les bibliothèques (quelques minutes). Il doit finir sans ligne `ERR!`.
 
-### 4. Android Studio et l'émulateur
-1. Télécharge Android Studio sur https://developer.android.com/studio et installe-le avec les options par défaut (il installe aussi le SDK Android).
-2. Au premier lancement, laisse l'assistant **Standard** tout télécharger.
-3. Sur l'écran d'accueil : **More Actions** → **Virtual Device Manager** → **+** (Create Virtual Device).
-4. Choisis **Pixel 8** (ou un autre Pixel) → **Next** → choisis l'image système la plus récente (clique sur l'icône de téléchargement à côté) → **Next** → **Finish**.
-5. Clique sur ▶ à côté du téléphone virtuel : un téléphone Android s'affiche à l'écran.
+### 4. Expo Go sur ton téléphone
+Installe **Expo Go** depuis le Play Store.
 
 ## Lancer l'appli (au quotidien)
 
-1. Démarre l'émulateur (Android Studio → Virtual Device Manager → ▶).
-2. Dans le dossier `finances` :
-   ```bash
-   npx expo start
-   ```
-3. Quand le QR code s'affiche, appuie sur la touche **`a`**. La première fois, Expo installe **Expo Go** sur l'émulateur, puis ouvre l'appli.
-
-Quand tu modifies le code, l'appli se recharge toute seule. Pour arrêter : `Ctrl + C` dans le terminal.
-
-### Sur ton vrai téléphone
-1. Installe **Expo Go** depuis le Play Store.
-2. Lance :
+1. Dans le dossier `finances`, lance :
    ```bash
    npx expo start --tunnel
    ```
-   (La première fois, accepte l'installation de `@expo/ngrok` en tapant `y`.)
-3. Ouvre Expo Go → **Scan QR code** → scanne le QR code du terminal.
+   La première fois, si on te propose d'installer `@expo/ngrok`, tape `y` puis Entrée.
+   Le mode `--tunnel` marche même si ton PC et ton téléphone ne sont pas sur le même Wi-Fi.
+2. Un QR code s'affiche dans le terminal. Ouvre **Expo Go** → **Scan QR code** → scanne-le.
+3. L'appli s'ouvre (la première fois, ça prend environ 30 secondes).
+
+Quand tu modifies le code, l'appli se recharge toute seule sur le téléphone. Pour arrêter : `Ctrl + C` dans le terminal.
 
 ## Commandes utiles
 ```bash
